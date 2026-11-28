@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ditpolairud-kalsel
+    runtime: docker
+    dockerfilePath: ./laravel/Dockerfile
+    dockerContext: ./laravel
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: DB_CONNECTION
+        value: sqlite

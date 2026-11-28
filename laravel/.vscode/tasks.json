@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install Laravel Composer Dependencies",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"C:\\tools\\composer.phar",
+				"install",
+				"--no-interaction",
+				"--prefer-dist"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

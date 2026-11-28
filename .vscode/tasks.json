@@ -1,0 +1,259 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Setup Laravel Backend",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\laravel\\setup.ps1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Scaffold Laravel 12",
+			"type": "shell",
+			"command": "C:\\tools\\php86\\php.exe",
+			"args": [
+				"C:\\tools\\composer.phar",
+				"create-project",
+				"laravel/laravel",
+				".\\laravel-bootstrap",
+				"--no-interaction",
+				"--prefer-dist"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install PHP Runtime Dependency",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$p=\"$env:TEMP\\vc_redist.x64.exe\"; Invoke-WebRequest 'https://aka.ms/vc14/vc_redist.x64.exe' -OutFile $p; Start-Process $p -ArgumentList '/quiet','/norestart' -Wait"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install PHP Runtime Dependency",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\laravel\\install-vcredist.ps1"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify PHP 8.4",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"-v"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Setup Laravel with PHP 8.4",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\laravel\\setup.ps1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify PHP 8.4 Runtime",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"-v"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Complete Laravel Setup",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\laravel\\setup.ps1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Laravel PHP",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"-v"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check PHP Extensions",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"-m"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Laravel Key and Migration",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"laravel/artisan",
+				"key:generate",
+				"--show"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install Laravel Composer Dependencies",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"C:\\tools\\composer.phar",
+				"install",
+				"--working-dir",
+				".\\laravel",
+				"--no-interaction",
+				"--prefer-dist"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check PHP INI",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"--ini"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify PHP Extensions Fixed",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"-m"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check PHP SQLite Extension",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"-d",
+				"extension_dir=C:\\tools\\php84\\ext",
+				"-d",
+				"extension=pdo_sqlite",
+				"-m"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Laravel Setup",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				".\\laravel\\setup.ps1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Create Laravel 12 Project",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"C:\\tools\\composer.phar",
+				"create-project",
+				"laravel/laravel",
+				".\\laravel-app",
+				"--no-interaction",
+				"--prefer-dist"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Laravel Server",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"laravel/artisan",
+				"serve",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8000"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Laravel Server 8001",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"artisan",
+				"serve",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8001"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Laravel Server 8001",
+			"type": "shell",
+			"command": "C:\\tools\\php84\\php.exe",
+			"args": [
+				"laravel/artisan",
+				"serve",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"8001"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

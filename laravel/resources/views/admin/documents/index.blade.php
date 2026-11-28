@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Dokumen & PPID')
+@section('content')
+<div class="panel"><form class="form-grid" method="POST" action="{{ route('documents.store') }}" enctype="multipart/form-data">@csrf<label>Judul<input name="title" required></label><label>Kategori<select name="category"><option>PPID</option><option>Laporan</option><option>Peraturan</option><option>Layanan</option><option>Lainnya</option></select></label><label class="full">File Dokumen<input type="file" name="file" required></label><label><input type="checkbox" name="is_public" value="1" checked> Dokumen publik</label><div class="full"><button class="btn gold">Unggah Dokumen</button></div></form></div>
+<div class="panel" style="margin-top:16px"><table class="table"><thead><tr><th>Judul</th><th>Kategori</th><th>Akses</th><th>Aksi</th></tr></thead><tbody>@foreach($documents as $item)<tr><td>{{ $item->title }}</td><td>{{ $item->category }}</td><td>{{ $item->is_public?'Publik':'Internal' }}</td><td><form method="POST" action="{{ route('documents.destroy',$item) }}">@csrf @method('DELETE')<button class="btn">Hapus</button></form></td></tr>@endforeach</tbody></table>{{ $documents->links() }}</div>
+@endsection

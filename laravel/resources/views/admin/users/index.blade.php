@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','Manajemen Pengguna')
+@section('content')
+<div class="panel"><form class="form-grid" method="POST" action="{{ route('users.store') }}">@csrf<label>Nama<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="12" required></label><label>Hak Akses<select name="role"><option value="super_admin">Super Admin</option><option value="admin_humas">Admin Humas</option><option value="admin_ppid">Admin PPID</option><option value="operator">Operator</option><option value="viewer">Viewer</option></select></label><div class="full"><button class="btn gold">Tambah Pengguna</button></div></form></div>
+<div class="panel" style="margin-top:16px"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Aksi</th></tr></thead><tbody>@foreach($items as $item)<tr><td>{{ $item->name }}</td><td>{{ $item->email }}</td><td>{{ $item->role }}</td><td><form method="POST" action="{{ route('users.destroy',$item) }}">@csrf @method('DELETE')<button class="btn">Hapus</button></form></td></tr>@endforeach</tbody></table>{{ $items->links() }}</div>
+@endsection

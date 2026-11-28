@@ -1,0 +1,8 @@
+laravel/vendor/
+laravel/.env
+laravel/storage/logs/*.log
+laravel/storage/framework/cache/*
+laravel/storage/framework/sessions/*
+laravel/storage/framework/views/*
+laravel/backups/
+laravel/database/database.sqlite
