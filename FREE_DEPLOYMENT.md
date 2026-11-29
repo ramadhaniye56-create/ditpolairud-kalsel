@@ -18,6 +18,14 @@ Catatan: versi ini menampilkan company profile statis dan demo CMS. Form login L
 
 Database SQLite bersifat ephemeral pada paket gratis. Untuk konten permanen, gunakan MySQL eksternal berlapis gratis atau migrasi ke paket berbayar setelah UAT.
 
+## Pilihan 3: Vercel — situs statis
+
+1. Impor repository GitHub ke Vercel.
+2. Gunakan direktori root repository, tanpa build command dan tanpa framework preset.
+3. Deploy. Vercel menyajikan `index.html` dan halaman statis lainnya.
+
+Konfigurasi `vercel.json` menerapkan header keamanan. Berkas `.vercelignore` mengecualikan aplikasi Laravel, sehingga login dan CMS backend tidak berjalan pada deployment ini; `admin.html` hanya demo frontend.
+
 ## Jalankan Lokal
 
 ```powershell

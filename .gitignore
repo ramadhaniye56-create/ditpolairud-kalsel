@@ -6,3 +6,4 @@ laravel/storage/framework/sessions/*
 laravel/storage/framework/views/*
 laravel/backups/
 laravel/database/database.sqlite
+.vercel

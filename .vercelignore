@@ -1,0 +1,7 @@
+laravel/
+laravel-app/
+.git/
+.vscode/
+backups/
+*.sqlite
+*.log

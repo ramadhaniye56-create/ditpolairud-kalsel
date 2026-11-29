@@ -26,3 +26,5 @@ Buka `index.html` untuk situs publik atau `admin.html` untuk demo CMS. Untuk ser
 ## Tahap Produksi
 
 Implementasi Laravel 12, MySQL, autentikasi, hak akses, database, audit log, dan deployment memerlukan runtime PHP/Composer serta server produksi. Versi saat ini merupakan prototipe frontend yang siap menjadi integrasi backend.
+
+Situs statis dapat dideploy ke GitHub Pages atau Vercel. Panduan dan batasan tiap opsi deployment tersedia di [FREE_DEPLOYMENT.md](FREE_DEPLOYMENT.md).
