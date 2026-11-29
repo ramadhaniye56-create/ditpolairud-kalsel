@@ -39,12 +39,9 @@ const searchInput = document.getElementById('siteSearch');
 const searchResults = document.getElementById('searchResults');
 
 const searchableContent = [
-  ['Patroli Terintegrasi Wilayah Sungai & Laut', 'Portofolio / Operasi', '#portofolio'],
-  ['Pencarian dan Pertolongan', 'Portofolio / SAR', '#portofolio'],
-  ['Keselamatan Berlayar', 'Portofolio / Binmas', '#layanan'],
-  ['Operasi Keselamatan Pelayaran 2026', 'Berita', '#berita'],
+  ['Wujudkan Program Prioritas Kapolri, Wakapolda Kalsel Pimpin Aksi Green Policing', 'Berita / Tribrata News Polda Kalsel', '#berita'],
   ['Visi, Misi, dan Tugas Pokok', 'Profil Institusi', '#profil'],
-  ['Galeri Kegiatan', 'Dokumentasi', '#galeri'],
+  ['Galeri Kegiatan (ilustrasi)', 'Dokumentasi', '#galeri'],
   ['Informasi PPID dan Pengaduan', 'Layanan Publik', '#kontak']
 ];
 
